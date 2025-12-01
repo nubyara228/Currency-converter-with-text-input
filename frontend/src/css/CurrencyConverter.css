@@ -1,0 +1,339 @@
+/* 
+   Структура:
+   1) CSS-переменные
+   2) Каркас компонента
+   3) Формы и поля ввода
+   4) Кнопки
+   5) Состояния (loading/error/success)
+   6) Результаты и курсы валют
+   7) Примеры
+   8) Адаптив */
+
+
+
+:root {
+  --bg: #ffffff;
+  --card: #f7f9fb;
+  --muted: #6b7280;
+  --text: #0f1724;
+  --accent: #2563eb;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --glass: rgba(15,23,36,0.05);
+  --radius: 10px;
+  --gap: 14px;
+  --shadow: 0 6px 18px rgba(12,18,28,0.06);
+
+  font-family: Inter, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+}
+
+
+
+.currency-converter {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 22px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.converter-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.header-icon {
+  font-size: 28px;
+  color: var(--accent);
+}
+
+
+
+.converter-form {
+  display: grid;
+  gap: var(--gap);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.input-icon,
+.currency-icon,
+.swap-icon,
+.examples-icon,
+.rate-icon,
+.date-icon,
+.clear-icon,
+.convert-icon,
+.loading-icon,
+.success-icon,
+.error-icon {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+
+.input-group input[type="text"] {
+  padding: 10px 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #e7ebf0;
+  background: #fff;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.input-group input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.07);
+}
+
+.input-group small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
+.currency-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+
+.select-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid #eef2f6;
+}
+
+.select-with-icon select {
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  outline: none;
+}
+
+
+.swap-btn {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--glass);
+  border: none;
+  cursor: pointer;
+  transition: transform .15s, background .12s;
+}
+
+.swap-btn:hover {
+  transform: translateY(-2px);
+}
+
+.swap-btn:active {
+  transform: translateY(0);
+}
+
+
+.convert-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+
+  background: linear-gradient(180deg, var(--accent), #1e40af);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18);
+  cursor: pointer;
+}
+
+.convert-btn[disabled] {
+  opacity: .6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.clear-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid #eef2f6;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-icon {
+  animation: spin 1s linear infinite;
+}
+
+.error-message {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff6f6;
+  border: 1px solid rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+}
+
+
+.result {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid #eef3f7;
+}
+
+.result-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.success-icon {
+  color: var(--success);
+}
+
+.result-amount {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.original-amount {
+  color: var(--muted);
+}
+
+.converted-amount {
+  font-weight: 700;
+  color: var(--text);
+}
+
+
+.rates-info {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fafcff;
+  border: 1px solid #eef6ff;
+}
+
+.rates-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rate-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 16px;
+}
+
+.rate-item .rate-currency-icon {
+  font-size: 16px;
+  width: 20px;
+  color: var(--accent);
+}
+
+.rate-value {
+  margin-left: auto;
+}
+
+.rates-footer {
+    padding: 5px;
+}
+
+.examples {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #f1f5f9;
+}
+
+.examples-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  margin-bottom: 15px;
+  
+}
+
+.text1{
+    font-size: 16px;
+}
+
+.examples ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.examples li {
+  margin-bottom: 6px;
+}
+
+
+@media (max-width: 620px) {
+  .currency-converter {
+    padding: 16px;
+  }
+
+  .currency-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rate-value {
+    font-size: 13px;
+  }
+}
